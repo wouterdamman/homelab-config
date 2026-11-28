@@ -1,9 +1,9 @@
 image:
   repository: ghcr.io/bamaas/lucidvault
-  # Pinned by digest (LucidVault v2.0.0, 2026-11-22). A floating 'latest' pulled the breaking
-  # v2.0.0 on a pod restart and the pipeline crashed on the missing ENRICH_BASE_URL.
-  # Bump the digest deliberately after reading the upstream changelog.
-  tag: latest@sha256:67ae2682f6df46f048be92c9c6fd911589abe3acd328ded9944b7bd0f0bb491e
+  # Pinned to a release (image tags have no 'v' prefix). A floating 'latest' pulled the breaking
+  # 2.0.0 on a pod restart and the pipeline crashed on the missing ENRICH_BASE_URL.
+  # Bump deliberately after reading the upstream changelog.
+  tag: "2.0.0"
   pullPolicy: IfNotPresent
 
 pipeline:

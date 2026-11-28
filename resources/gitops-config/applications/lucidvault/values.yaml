@@ -1,8 +1,10 @@
 image:
   repository: ghcr.io/bamaas/lucidvault
-  tag: latest
-  # Always because 'latest' tag doesn't change — must re-pull to pick up new builds
-  pullPolicy: Always
+  # Pinned to a release (image tags have no 'v' prefix). A floating 'latest' pulled the breaking
+  # 2.0.0 on a pod restart and the pipeline crashed on the missing ENRICH_BASE_URL.
+  # Bump deliberately after reading the upstream changelog.
+  tag: "2.0.0"
+  pullPolicy: IfNotPresent
 
 pipeline:
   resources:
@@ -15,7 +17,8 @@ pipeline:
   env:
     VAULT_PATH: /vault
     POLL_INTERVAL: 5m
-    OLLAMA_MODEL: gemma3:12b
+    ENRICH_BASE_URL: https://ollama.com/v1
+    ENRICH_MODEL: gemma3:12b
 
 livesync:
   enabled: true

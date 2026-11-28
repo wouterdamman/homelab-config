@@ -1,8 +1,10 @@
 image:
   repository: ghcr.io/bamaas/lucidvault
-  tag: latest
-  # Always because 'latest' tag doesn't change — must re-pull to pick up new builds
-  pullPolicy: Always
+  # Pinned by digest (LucidVault v2.0.0, 2026-11-22). A floating 'latest' pulled the breaking
+  # v2.0.0 on a pod restart and the pipeline crashed on the missing ENRICH_BASE_URL.
+  # Bump the digest deliberately after reading the upstream changelog.
+  tag: latest@sha256:67ae2682f6df46f048be92c9c6fd911589abe3acd328ded9944b7bd0f0bb491e
+  pullPolicy: IfNotPresent
 
 pipeline:
   resources:
@@ -15,7 +17,8 @@ pipeline:
   env:
     VAULT_PATH: /vault
     POLL_INTERVAL: 5m
-    OLLAMA_MODEL: gemma3:12b
+    ENRICH_BASE_URL: https://ollama.com/v1
+    ENRICH_MODEL: gemma3:12b
 
 livesync:
   enabled: true

@@ -19,7 +19,7 @@ spec:
   sources:
   - repoURL: https://helm.vector.dev
     chart: vector
-    targetRevision: 0.62.1
+    targetRevision: 0.63.0
     helm:
       valueFiles:
       - $values/resources/gitops-config/operators/vector/values.yaml

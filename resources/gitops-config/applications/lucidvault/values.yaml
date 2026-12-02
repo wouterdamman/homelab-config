@@ -3,7 +3,7 @@ image:
   # Pinned to a release (image tags have no 'v' prefix). A floating 'latest' pulled the breaking
   # 2.0.0 on a pod restart and the pipeline crashed on the missing ENRICH_BASE_URL.
   # Bump deliberately after reading the upstream changelog.
-  tag: "2.0.0"
+  tag: "2.3.4"
   pullPolicy: IfNotPresent
 
 pipeline:

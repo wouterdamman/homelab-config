@@ -98,6 +98,13 @@
       "pinDigests": true
     },
     {
+      "description": "No PostgreSQL major updates: CNPG cannot upgrade in place via imageName, a major upgrade is a planned migration",
+      "matchManagers": ["custom.regex"],
+      "matchDepNames": ["ghcr.io/cloudnative-pg/postgresql"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
       "description": "Block emqx-enterprise upgrades to 6.x (BSL license change, clustering costs)",
       "matchPackageNames": ["emqx-enterprise"],
       "allowedVersions": ">=5.9.0 <6.0.0"

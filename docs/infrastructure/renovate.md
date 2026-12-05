@@ -68,7 +68,7 @@ All ArgoCD applications have a tier label (`homelab.damman.tech/tier`) that refl
 > ⚠️ `victoria-metrics-k8s-stack` releases patch versions very frequently, and every release can change the bundled operator and its CRDs. Patch updates are **disabled** for this chart — only **minor** and **major** updates will open a PR.
 
 ### Ignored packages
-- `emqx/emqx` docker image — ignored entirely (managed manually)
+- `emqx-enterprise` image — follows the chart appVersion, no separate tag override; Renovate bumps the chart (6.x blocked)
 
 ---
 

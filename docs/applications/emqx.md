@@ -41,7 +41,7 @@ Enterprise-grade MQTT broker for home automation communication.
 |---------|-------|
 | Type | StatefulSet |
 | Replicas | 3 |
-| Image | `emqx/emqx:5.9.2` |
+| Image | `emqx/emqx-enterprise`, tag follows the chart appVersion (no override in values) |
 | CPU | 100m request, 500m limit |
 | Memory | 256Mi request, 512Mi limit |
 | Storage | 10Gi per pod (longhorn-standard) |

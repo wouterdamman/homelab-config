@@ -135,7 +135,7 @@ spec:
                     namespace: $test_namespace
                   spec:
                     instances: 1
-                    imageName: ghcr.io/cloudnative-pg/postgresql:18.6@sha256:899d3ed526b659d77935dde0e6bf2d69dbbf17d3d8c6486ca8cfd04bd3c18533
+                    imageName: ghcr.io/cloudnative-pg/postgresql:18.7-system-bookworm@sha256:d825d5e01fb77bb25219f5273b569bdd6011b4268d6aa7af1dd8dce25228cf45
                     storage:
                       size: 20Gi
                       storageClass: longhorn-monitoring

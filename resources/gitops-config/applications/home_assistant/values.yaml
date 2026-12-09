@@ -1,6 +1,6 @@
 image:
   repository: lscr.io/linuxserver/homeassistant
-  tag: 2026.12.1@sha256:f73c7e816729754de7af3c3305f1222c6529499c424737e3d4c9c5e309f8ad6c
+  tag: 2026.12.1@sha256:2e6c9d063879197fdfff22b020b6664a4000da9ee7ea60b0013853c88f06b49c
   pullPolicy: IfNotPresent
 
 # LSIO requires PUID/PGID — HA process runs as UID 1000, not root

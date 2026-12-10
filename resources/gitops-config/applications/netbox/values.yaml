@@ -1,6 +1,6 @@
 image:
   repository: netboxcommunity/netbox
-  tag: v4.7.6
+  tag: v4.7.7
   pullPolicy: IfNotPresent
 
 replicaCount: 1

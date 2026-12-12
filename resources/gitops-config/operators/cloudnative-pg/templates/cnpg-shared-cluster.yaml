@@ -5,7 +5,7 @@ metadata:
   namespace: cnpg-system
 spec:
   description: "Shared PostgreSQL cluster for small applications"
-  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-system-bookworm@sha256:d825d5e01fb77bb25219f5273b569bdd6011b4268d6aa7af1dd8dce25228cf45
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-system-bookworm@sha256:d59de8a3f5f43696fe47faf38162e2fdbe5af231da8c43385d4b8b659763d654
   instances: 2
 
   # Image updates roll the replica first, then switch the primary over to it

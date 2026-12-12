@@ -8,6 +8,11 @@ spec:
   imageName: ghcr.io/cloudnative-pg/postgresql:18.7-system-bookworm@sha256:d825d5e01fb77bb25219f5273b569bdd6011b4268d6aa7af1dd8dce25228cf45
   instances: 2
 
+  # Image updates roll the replica first, then switch the primary over to it
+  # instead of restarting the primary in place (seconds of downtime instead of
+  # the full restart).
+  primaryUpdateMethod: switchover
+
   # Keep the Longhorn snapshot and backup jobs off the PG volumes. With this
   # label on the PVC, Longhorn takes the volume's recurring-job groups from
   # the PVC (none) instead of the StorageClass. Postgres rewrites pages all

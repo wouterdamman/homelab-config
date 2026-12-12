@@ -16,7 +16,7 @@ The network consists of a UniFi Dream Machine (UDM), managed switches, and acces
 | Client | 10 | 10.0.10.0/26 | Everyday devices | Server |
 | Kids | 11 | 10.0.10.64/29 | Kids' devices | Server |
 | Server | 13 | 10.0.10.128/25 | NAS/servers/homelab | Server |
-| IoT | 30 | 10.0.30.0/24 | IoT & cameras | Server |
+| IoT | 30 | 10.0.30.0/24 | IoT devices (see [IoT network](iot-network.md)) | Server (.72–.99) |
 | Guest | 40 | 10.0.40.128/28 | Guests | Server |
 | MGMT | 99 | 10.0.99.0/24 | UniFi device management | Off |
 | Xbox | 255 | 10.255.1.0/29 | Game console | Server |
@@ -24,7 +24,7 @@ The network consists of a UniFi Dream Machine (UDM), managed switches, and acces
 **VLAN notes:**
 - **Server (VLAN 13):** Kubernetes cluster runs here (10.0.10.130–135)
 - **MGMT (VLAN 99):** UniFi devices only, static IPs, no DHCP
-- **IoT (VLAN 30):** Cameras use 10.0.30.10–19, DHCP range 10.0.30.50–200
+- **IoT (VLAN 30):** fixed reservations per category, DHCP pool only 10.0.30.72–.99, no internet except an allowlist. Full plan in [IoT network](iot-network.md)
 
 ---
 
@@ -37,7 +37,7 @@ The network consists of a UniFi Dream Machine (UDM), managed switches, and acces
 | Distribution switch | 10.0.99.3 |
 | Edge switches | 10.0.99.5–6 |
 | Access points | 10.0.99.20–25 |
-| Cameras (wired) | 10.0.30.10–19 (IoT) |
+| Cameras (wired) | 10.0.10.114–115 (Security VLAN 14) |
 
 ---
 

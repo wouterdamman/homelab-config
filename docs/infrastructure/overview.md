@@ -52,7 +52,7 @@ Complete overview of the homelab infrastructure stack.
 | 10 | Client | 10.0.10.0/26 | Everyday devices |
 | 11 | Kids | 10.0.10.64/29 | Kids' devices |
 | 13 | Server | 10.0.10.128/25 | Kubernetes/NAS |
-| 30 | IoT | 10.0.30.0/24 | IoT & cameras |
+| 30 | IoT | 10.0.30.0/24 | IoT devices (no internet except allowlist) |
 | 40 | Guest | 10.0.40.128/28 | Guests |
 | 99 | MGMT | 10.0.99.0/24 | UniFi management |
 | 255 | Xbox | 10.255.1.0/29 | Game console |

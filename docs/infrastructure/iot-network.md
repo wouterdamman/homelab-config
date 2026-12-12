@@ -31,17 +31,29 @@ New devices: create the DHCP reservation and alias in UniFi before installing, t
 Default is deny. Rules, in order (all in the UniFi zone-based firewall):
 
 1. `IoT → WAN (NTP)` allow, UDP 123. The UDM does not serve NTP, so devices use their own server.
-2. `IoT Cloud → WAN` allow for devices that need their cloud: Sonos, TV, Nest, Panasonic, Viessmann, Brel hub, HomeWizard P1, Eufy, SolarEdge.
-3. Per-device allow rules for devices that need a narrow set of ports:
-   - `P1 → WAN` tcp 443.
-   - `SolarEdge → WAN (Ping)` icmp and `SolarEdge → WAN (Cloud)` tcp/udp 443.
-   - `Eufy → WAN (Ping)` icmp and `Eufy → WAN (Cloud)` tcp 8883.
-   - `HP OfficeJet → WAN (XMPP Instant Ink)` tcp 5222/5223 (the printer only reaches the Instant Ink service).
+2. Per-device or per-group allow rules, each limited to the destination ports the device needs (ports come from a week of observed flows plus vendor documentation):
+
+   | Rule | Devices | Ports |
+   |------|---------|-------|
+   | `IoT Cloud - Sonos` | Sonos Center, Links, Rechts, Keuken, Werkkamer | tcp 80, 443 |
+   | `IoT Cloud - TV` | TV Woonkamer | tcp 80, 443, 5228 |
+   | `IoT Cloud - TV QUIC` | TV Woonkamer | udp 443 |
+   | `IoT Cloud - Nest` | Nest Gang, Overloop, Zolder | tcp 443, 9543, 11095 |
+   | `IoT Cloud - Panasonic` | Panasonic Airco Zolder | tcp 443, 1443 |
+   | `IoT Cloud - Viessmann` | Viessmann CV-ketel | tcp 80, 443, 8883 |
+   | `IoT Cloud - Brel` | Brel Hub Zonwering | tcp 8443, 8883 |
+   | `P1 → WAN` | HomeWizard P1-meter | tcp 443 |
+   | `SolarEdge → WAN (Ping)` and `(Cloud)` | SolarEdge Omvormer | icmp; tcp/udp 443 |
+   | `Eufy → WAN (Ping)` and `(Cloud)` | Eufy X10 | icmp; tcp 443, 8883 |
+   | `HP OfficeJet → WAN (XMPP Instant Ink)` | printer | tcp 5222, 5223 (only the Instant Ink service) |
+
+   Nest 443/9543 come from community documentation, not from observed traffic. The Eufy random high UDP ports (33xxx, probably P2P/STUN for remote view) and SolarEdge tcp 80 stay blocked. If a cloud feature stops working, check blocked flows for that device and add the port to its rule.
+3. `IoT Cloud → WAN` (all ports, 15 MACs) is the old broad rule. It is disabled and kept as rollback until the per-device rules have proven themselves; re-enable it to restore full cloud access. It will be deleted after that.
 4. `IoT → WAN (tijdelijk per device)` allow, disabled by default. Source is a MAC list, controlled from Home Assistant. It is enabled while the wall tablet (Samsung Galaxy Tab A11, `.50`) is in the list.
 5. `IoT → WAN (update-venster, alles)` allow tcp 80/443, disabled by default. Whole zone, turned off automatically after 2 hours.
 6. `IoT × WAN (default deny)` block, logging on. It must stay the last IoT to External policy.
 
-The `IoT Cloud → WAN` source list holds 15 MACs: Sonos Center, Links, Rechts, Keuken and Werkkamer, TV Woonkamer, Nest Gang, Overloop and Zolder, Panasonic Airco Zolder, Viessmann CV-ketel, Brel Hub Zonwering, HomeWizard P1-meter, Eufy X10 and SolarEdge Omvormer (`84:d6:c5:3d:27:80`, wired, `.228`).
+The SolarEdge Omvormer is `84:d6:c5:3d:27:80` (wired, `.228`).
 
 No internet: Shelly, Slide, Tailwind, Siemens appliances (HA uses the local `homeconnect_ws` integration), HomeWizard watermeter, SLZB-06, printer (except Instant Ink above). DNS, DoT and DoH to the internet stay blocked (all DNS goes through AdGuard).
 

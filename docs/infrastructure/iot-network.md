@@ -32,11 +32,18 @@ Default is deny. Rules, in order (all in the UniFi zone-based firewall):
 
 1. `IoT → WAN (NTP)` allow, UDP 123. The UDM does not serve NTP, so devices use their own server.
 2. `IoT Cloud → WAN` allow for devices that need their cloud: Sonos, TV, Nest, Panasonic, Viessmann, Brel hub, HomeWizard P1, Eufy, SolarEdge.
-3. `IoT → WAN (tijdelijk per device)` allow, disabled by default. Source is a MAC list, controlled from Home Assistant.
-4. `IoT → WAN (update-venster, alles)` allow tcp 80/443, disabled by default. Whole zone, turned off automatically after 2 hours.
-5. `IoT × WAN (default deny)` block, logging on.
+3. Per-device allow rules for devices that need a narrow set of ports:
+   - `P1 → WAN` tcp 443.
+   - `SolarEdge → WAN (Ping)` icmp and `SolarEdge → WAN (Cloud)` tcp/udp 443.
+   - `Eufy → WAN (Ping)` icmp and `Eufy → WAN (Cloud)` tcp 8883.
+   - `HP OfficeJet → WAN (XMPP Instant Ink)` tcp 5222/5223 (the printer only reaches the Instant Ink service).
+4. `IoT → WAN (tijdelijk per device)` allow, disabled by default. Source is a MAC list, controlled from Home Assistant. It is enabled while the wall tablet (Samsung Galaxy Tab A11, `.50`) is in the list.
+5. `IoT → WAN (update-venster, alles)` allow tcp 80/443, disabled by default. Whole zone, turned off automatically after 2 hours.
+6. `IoT × WAN (default deny)` block, logging on. It must stay the last IoT to External policy.
 
-No internet: Shelly, Slide, Tailwind, Siemens appliances (HA uses the local `homeconnect_ws` integration), HomeWizard watermeter, SLZB-06, printer. DNS, DoT and DoH to the internet stay blocked (all DNS goes through AdGuard).
+The `IoT Cloud → WAN` source list holds 16 MACs: Sonos Center, Links, Rechts, Keuken and Werkkamer, TV Woonkamer, Nest Gang, Overloop and Zolder, Panasonic Airco Zolder, Viessmann CV-ketel, Brel Hub Zonwering, HomeWizard P1-meter, Eufy X10 and two SolarEdge MACs (`84:d6:c5:3d:27:80` and `84:d6:c5:4d:27:80`, both on `.228`).
+
+No internet: Shelly, Slide, Tailwind, Siemens appliances (HA uses the local `homeconnect_ws` integration), HomeWizard watermeter, SLZB-06, printer (except Instant Ink above). DNS, DoT and DoH to the internet stay blocked (all DNS goes through AdGuard).
 
 Giving a device internet for a firmware update: switch in Home Assistant (per device) or the update window.
 

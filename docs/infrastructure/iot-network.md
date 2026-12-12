@@ -47,21 +47,40 @@ Default is deny. Rules, in order (all in the UniFi zone-based firewall):
    | `Eufy → WAN (Ping)` and `(Cloud)` | Eufy X10 | icmp; tcp 443, 8883 |
    | `HP OfficeJet → WAN (XMPP Instant Ink)` | printer | tcp 5222, 5223 (only the Instant Ink service) |
 
-   Nest 443/9543 come from community documentation, not from observed traffic. The Eufy random high UDP ports (33xxx, probably P2P/STUN for remote view) and SolarEdge tcp 80 stay blocked. If a cloud feature stops working, check blocked flows for that device and add the port to its rule.
+   Nest 443/9543 come from community documentation, not from observed traffic. The Eufy random high UDP ports (33xxx, probably P2P/STUN for remote view) and SolarEdge tcp 80 stay blocked. Instant Ink talks to `xmpp008.hpeprint.com` over XMPP; port 80/443 for the printer (HP web services, firmware) is blocked on purpose. If Instant Ink stops reporting, try adding 443 first. If a cloud feature stops working, check blocked flows for that device and add the port to its rule.
 3. `IoT Cloud → WAN` (all ports, 15 MACs) is the old broad rule. It is disabled and kept as rollback until the per-device rules have proven themselves; re-enable it to restore full cloud access. It will be deleted after that.
 4. `IoT → WAN (tijdelijk per device)` allow, disabled by default. Source is a MAC list, controlled from Home Assistant. It is enabled while the wall tablet (Samsung Galaxy Tab A11, `.50`) is in the list.
 5. `IoT → WAN (update-venster, alles)` allow tcp 80/443, disabled by default. Whole zone, turned off automatically after 2 hours.
 6. `IoT × WAN (default deny)` block, logging on. It must stay the last IoT to External policy.
 
+**Rule order:** a new rule in a zone pair gets the highest index and ends up below the default deny. Recreate the deny rule (POST a copy, DELETE the old one) to put it last again; a PUT with a new `index` does not reorder.
+
 The SolarEdge Omvormer is `84:d6:c5:3d:27:80` (wired, `.228`).
 
-No internet: Shelly, Slide, Tailwind, Siemens appliances (HA uses the local `homeconnect_ws` integration), HomeWizard watermeter, SLZB-06, printer (except Instant Ink above). DNS, DoT and DoH to the internet stay blocked (all DNS goes through AdGuard).
+No internet: Shelly, Slide, Tailwind, Siemens appliances (HA uses the local `homeconnect_ws` integration), HomeWizard watermeter (HA reads it locally; the HomeWizard app is being phased out), SLZB-06, printer (except Instant Ink above). DNS, DoT and DoH to the internet stay blocked (all DNS goes through AdGuard).
 
 Giving a device internet for a firmware update: switch in Home Assistant (per device) or the update window.
+
+### Wall tablet
+
+Samsung Galaxy Tab A11 (`.50`) is a Home Assistant wall tablet. It has no internet by default; the per-device switch in Home Assistant turns it on temporarily (for app and Android updates). It always reaches Home Assistant through the dedicated rule `Wandtablet → HomeAssistant (HTTPS)` (tcp 443 to the app-gateway `10.0.10.241`). Install the Companion/kiosk app and updates before closing the internet.
 
 ## Checking blocked traffic
 
 UniFi: Insights, Flows, filter action Blocked, source zone IoT, destination External. A device without internet that shows many blocks is normal; only add it to the allowlist when something stops working.
+
+Expected blocks seen on 2026-12-12 (no action needed, Home Assistant talks to these devices locally):
+
+| Device | Blocked traffic | Why it is fine |
+|--------|-----------------|----------------|
+| Siemens washer, dryer, coffee machine | AWS, tcp 443 | Home Connect cloud; HA uses `homeconnect_ws` |
+| Slide ×2 | AWS, tcp 8883 (MQTT) | cloud retry; local API used |
+| Tailwind garage door | AWS tcp 8883/443, one Tencent Cloud address tcp 8080 | cloud retry/telemetry; local integration used |
+| HomeWizard watermeter | `*.homewizard.com` tcp 443 | cloud retry; HA reads it locally |
+| Eufy X10 | `ping2.ui.com` tcp 443 (rule `IoT × DoH`) | UniFi ping, not Eufy traffic; noise |
+| Tablet | Google ranges | Android connectivity checks while internet is off |
+
+HP OfficeJet also tries `*.hpeprint.com` and `h10141.www1.hp.com` on 80/443: blocked on purpose, only Instant Ink reporting over XMPP is kept. A device whose firmware only needs the cloud occasionally (updates) goes in the allowlist or gets the Home Assistant switch.
 
 ## Notes
 

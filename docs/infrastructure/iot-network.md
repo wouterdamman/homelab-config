@@ -41,7 +41,7 @@ Default is deny. Rules, in order (all in the UniFi zone-based firewall):
 5. `IoT → WAN (update-venster, alles)` allow tcp 80/443, disabled by default. Whole zone, turned off automatically after 2 hours.
 6. `IoT × WAN (default deny)` block, logging on. It must stay the last IoT to External policy.
 
-The `IoT Cloud → WAN` source list holds 16 MACs: Sonos Center, Links, Rechts, Keuken and Werkkamer, TV Woonkamer, Nest Gang, Overloop and Zolder, Panasonic Airco Zolder, Viessmann CV-ketel, Brel Hub Zonwering, HomeWizard P1-meter, Eufy X10 and two SolarEdge MACs (`84:d6:c5:3d:27:80` and `84:d6:c5:4d:27:80`, both on `.228`).
+The `IoT Cloud → WAN` source list holds 15 MACs: Sonos Center, Links, Rechts, Keuken and Werkkamer, TV Woonkamer, Nest Gang, Overloop and Zolder, Panasonic Airco Zolder, Viessmann CV-ketel, Brel Hub Zonwering, HomeWizard P1-meter, Eufy X10 and SolarEdge Omvormer (`84:d6:c5:3d:27:80`, wired, `.228`).
 
 No internet: Shelly, Slide, Tailwind, Siemens appliances (HA uses the local `homeconnect_ws` integration), HomeWizard watermeter, SLZB-06, printer (except Instant Ink above). DNS, DoT and DoH to the internet stay blocked (all DNS goes through AdGuard).
 

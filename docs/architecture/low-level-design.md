@@ -10,10 +10,14 @@ Technical implementation details for all components in the homelab infrastructur
 
 | VLAN ID | Name | Subnet | Purpose |
 |---------|------|--------|---------|
-| 1 | Management | 10.0.0.0/24 | Proxmox, UniFi, management access |
-| 10 | Server | 10.0.10.0/24 | Kubernetes nodes, NAS |
-| 20 | IoT | 10.0.20.0/24 | IoT devices (isolated) |
-| 30 | Guest | 10.0.30.0/24 | Guest network |
+| 1 | Default | 192.168.2.0/27 | Fallback/adoption |
+| 10 | Client | 10.0.10.0/26 | Everyday devices |
+| 11 | Kids | 10.0.10.64/29 | Kids' devices |
+| 13 | Server | 10.0.10.128/25 | Kubernetes nodes, NAS |
+| 14 | Security | 10.0.10.112/28 | Cameras |
+| 30 | IoT | 10.0.30.0/24 | IoT devices (isolated, see infrastructure/iot-network.md) |
+| 40 | Guest | 10.0.40.128/28 | Guests |
+| 99 | MGMT | 10.0.99.0/24 | UniFi device management |
 
 ### Kubernetes Network
 

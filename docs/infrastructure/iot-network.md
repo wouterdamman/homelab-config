@@ -11,6 +11,7 @@ Subnet `10.0.30.0/24`, SSID `Gadget Galaxy` (2.4 GHz, WPA2), firewall zone `IoT`
 | .20–.29 | Energy / climate | HomeWizard P1 .20, Watermeter .21, Viessmann CV .22, Nest Gang/Overloop/Zolder .23–.25, Panasonic Airco Zolder .26 |
 | .30–.39 | Appliances | Siemens Wasmachine .30, Droger .31, Koffiemachine .32, Eufy X10 .33 |
 | .40–.49 | Shading / doors | Slide Woonkamer .40, Slaapkamer .41, Tailwind Garagedeur .42 |
+| .50 | Tablet | Samsung Galaxy Tab A11 |
 | .71 | Brel Hub Zonwering | kept on its original IP (Matter commissioning used a fixed address) |
 | .72–.99 | DHCP pool | unknown / new devices |
 | .100–.149 | Shelly | .100 Garage Lampen, .101 Keuken (Gen4), .102–.115 reserved for Gen3 per room, .116+ future |
